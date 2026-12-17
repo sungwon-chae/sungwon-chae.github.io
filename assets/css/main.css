@@ -233,7 +233,7 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
   float: right;
   width: 212px;
   max-width: 30%;
-  margin: 0.25rem 0 1rem 2rem;
+  margin: 0.3rem 0 1rem 2rem;
   text-align: center;
 }
 
@@ -247,6 +247,47 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
   box-shadow: var(--shadow);
 }
 
+@media (min-width: 576px) {
+  /* keep the bio paragraphs in one even column beside the photo */
+  .bio > p:not(.interests-label) {
+    margin-right: calc(min(212px, 30%) + 2rem);
+  }
+}
+
+.profile-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.7rem;
+  color: var(--text-light);
+  font-size: 1.55rem;
+  line-height: 1;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.profile-links a:hover,
+.profile-links a:focus-visible {
+  color: var(--accent);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.profile-links .acl-logo {
+  display: block;
+  width: 1.2em;
+  height: auto;
+}
+
 .bio p {
   margin: 0 0 1rem;
   line-height: 1.75;
@@ -258,44 +299,6 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
 }
 
 /* Profile links */
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 1.25rem 0 1.5rem;
-  padding: 0;
-  list-style: none;
-}
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 13px;
-  border: 1px solid var(--divider);
-  border-radius: 999px;
-  color: var(--text);
-  font-size: 0.9rem;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.links a i {
-  font-size: 1rem;
-  color: var(--text-light);
-  transition: color 0.15s ease;
-}
-
-.links a:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.links a:hover i {
-  color: var(--accent);
-}
-
 .interests-label {
   margin-bottom: 0.5rem !important;
   font-weight: 700;
@@ -740,15 +743,20 @@ body.no-scroll {
     font-size: 2.2rem;
   }
 
+  .about {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about .page-header {
+    order: -1;
+  }
+
   .profile {
     float: none;
     width: 62%;
     max-width: 240px;
     margin: 0 auto 1.5rem;
-  }
-
-  .links {
-    justify-content: center;
   }
 
   .news-list li {

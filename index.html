@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Roboto+Mono:wght@400&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261217-13">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261217-14">
     <script>
       (function () {
         try {
@@ -47,6 +47,7 @@
         "worksFor": { "@type": "Organization", "name": "Kim & Chang" },
         "knowsAbout": ["Natural Language Processing", "Large Language Models", "Information Retrieval", "Retrieval-Augmented Generation", "Knowledge Graphs", "Machine Unlearning", "AI for Science"],
         "sameAs": [
+          "https://scholar.google.com/citations?user=4Om7XXMAAAAJ",
           "https://openreview.net/profile?id=~Sungwon_Chae1",
           "https://aclanthology.org/people/sungwon-chae/",
           "https://www.linkedin.com/in/chaesungwon/",
@@ -84,14 +85,21 @@
     <main class="container" id="top">
       <!-- ============ About ============ -->
       <section id="about" class="about">
+        <div class="profile">
+          <img src="assets/img/profile.jpg?v=4" alt="Portrait of Sungwon Chae" width="348" height="348">
+          <ul class="profile-links" aria-label="Contact and profiles">
+            <li><a href="mailto:csw0815@snu.ac.kr" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+            <li><a href="https://www.linkedin.com/in/chaesungwon/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a></li>
+            <li><a href="https://scholar.google.com/citations?user=4Om7XXMAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a></li>
+            <li><a href="https://aclanthology.org/people/sungwon-chae/" target="_blank" rel="noopener noreferrer" title="ACL Anthology" aria-label="ACL Anthology"><svg class="acl-logo" viewBox="0 0 68 46" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M41.98 0v3.02H0V46h68V30.99H56.99V0zM15.01 17.99h26.97v13H15.01z"/></svg></a></li>
+            <li><a href="https://github.com/sungwon-chae" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
         <header class="page-header">
           <h1><b>Sungwon</b> Chae</h1>
           <p class="desc">Ph.D. Student in Artificial Intelligence, Seoul National University</p>
         </header>
-
-        <div class="profile">
-          <img src="assets/img/profile.jpg?v=4" alt="Portrait of Sungwon Chae" width="348" height="348">
-        </div>
 
         <div class="bio">
           <p>
@@ -111,14 +119,6 @@
             retrieval-augmented generation (RAG) systems at Kim &amp; Chang, and patent RAG systems as co-founder
             and CTO of GenIP, <span class="nowrap">an AI startup.</span>
           </p>
-
-          <ul class="links" aria-label="Profiles and contact">
-            <li><a href="mailto:csw0815@snu.ac.kr"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a></li>
-            <li><a href="https://openreview.net/profile?id=~Sungwon_Chae1" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-comments" aria-hidden="true"></i>OpenReview</a></li>
-            <li><a href="https://aclanthology.org/people/sungwon-chae/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-open" aria-hidden="true"></i>ACL Anthology</a></li>
-            <li><a href="https://www.linkedin.com/in/chaesungwon/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>
-            <li><a href="https://github.com/sungwon-chae" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>
-          </ul>
 
           <p class="interests-label">Research interests</p>
           <ul class="interests">
@@ -499,6 +499,6 @@
       </figure>
     </div>
 
-    <script src="assets/js/main.js?v=20261217-13"></script>
+    <script src="assets/js/main.js?v=20261217-14"></script>
   </body>
 </html>

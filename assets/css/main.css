@@ -223,17 +223,40 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
   font-size: 1.05rem;
 }
 
-.about::after {
-  content: "";
-  display: table;
-  clear: both;
+/* About: name + bio on the left, photo + icons on the right, the two
+   groups centred on each other; research interests run full width below. */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(212px, 30%);
+  grid-template-areas:
+    "header profile"
+    "bio    profile"
+    "interests interests";
+  column-gap: 2rem;
+  padding-top: 2.75rem;
+}
+
+.about .page-header {
+  grid-area: header;
+  margin: 0 0 1.5rem;
+}
+
+.about .bio {
+  grid-area: bio;
+}
+
+.about .bio p:last-child {
+  margin-bottom: 0;
+}
+
+.interests-block {
+  grid-area: interests;
+  margin-top: 1.6rem;
 }
 
 .profile {
-  float: right;
-  width: 212px;
-  max-width: 30%;
-  margin: 0.3rem 0 1rem 2rem;
+  grid-area: profile;
+  align-self: center;
   text-align: center;
 }
 
@@ -245,13 +268,6 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
   object-fit: cover;
   border-radius: 50%;
   box-shadow: var(--shadow);
-}
-
-@media (min-width: 576px) {
-  /* keep the bio paragraphs in one even column beside the photo */
-  .bio > p:not(.interests-label) {
-    margin-right: calc(min(212px, 30%) + 2rem);
-  }
 }
 
 .profile-links {
@@ -300,7 +316,7 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
 
 /* Profile links */
 .interests-label {
-  margin-bottom: 0.5rem !important;
+  margin: 0 0 0.5rem;
   font-weight: 700;
 }
 
@@ -735,7 +751,6 @@ body.no-scroll {
 
 @media (max-width: 575.98px) {
   .page-header {
-    margin-top: 2rem;
     text-align: center;
   }
 
@@ -744,16 +759,16 @@ body.no-scroll {
   }
 
   .about {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .about .page-header {
-    order: -1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "profile"
+      "bio"
+      "interests";
+    padding-top: 2rem;
   }
 
   .profile {
-    float: none;
     width: 62%;
     max-width: 240px;
     margin: 0 auto 1.5rem;

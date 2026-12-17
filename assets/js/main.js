@@ -17,14 +17,25 @@
   var navToggle = document.querySelector(".nav-toggle");
   var navLinks = document.getElementById("nav-links");
   if (navToggle && navLinks) {
+    var closeMenu = function () {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
     navToggle.addEventListener("click", function () {
       var open = navLinks.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     navLinks.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+      if (e.target.closest("a")) closeMenu();
+    });
+    // Tap outside the bar, or press Escape, to fold the menu.
+    document.addEventListener("click", function (e) {
+      if (navLinks.classList.contains("open") && !e.target.closest(".nav-toggle, #nav-links")) closeMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        closeMenu();
+        navToggle.focus();
       }
     });
   }

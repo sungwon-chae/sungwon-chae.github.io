@@ -579,6 +579,21 @@ section + section {
   font-size: 0.92rem;
 }
 
+.talk-followup {
+  margin: 0.45rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--divider);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.talk-followup .fa-arrow-turn-up {
+  margin-right: 3px;
+  font-size: 0.78rem;
+  transform: rotate(90deg) scaleX(-1);
+}
+
 .cv-item ul {
   margin: 0.45rem 0 0;
   padding-left: 1.15rem;
@@ -680,7 +695,7 @@ body.no-scroll {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 860px) {
   .nav-toggle {
     display: flex;
   }

@@ -752,7 +752,7 @@ body.no-scroll {
   }
 
   .news-list li {
-    grid-template-columns: 5rem 1fr;
+    grid-template-columns: 4rem 1fr;
     gap: 0.75rem;
   }
 }
@@ -800,8 +800,8 @@ body.no-scroll {
   }
 
   .news-list li {
-    grid-template-columns: 4.75rem 1fr;
-    gap: 0.6rem;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0.75rem;
   }
 
   .cv-item {

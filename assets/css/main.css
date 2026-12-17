@@ -674,7 +674,13 @@ body.no-scroll {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 760px) {
+@media (max-width: 960px) {
+  .nav-links a {
+    padding: 8px 7px;
+  }
+}
+
+@media (max-width: 780px) {
   .nav-toggle {
     display: flex;
   }
@@ -696,6 +702,12 @@ body.no-scroll {
     display: flex;
   }
 
+  .nav-links a {
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 760px) {
   .pub {
     grid-template-columns: 180px 1fr;
     gap: 1.2rem;

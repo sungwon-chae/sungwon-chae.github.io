@@ -5,8 +5,16 @@ Personal homepage of Sungwon Chae, served by GitHub Pages at <https://sungwon-ch
 Plain HTML/CSS/JS, no build step.
 
 - `index.html`: all content (about, news, publications, experience, education)
-- `assets/css/main.css`: styles, including the light and dark themes
-- `assets/js/main.js`: theme toggle, mobile menu, active-section highlighting
-- `assets/img/profile.jpg`: profile photo
+- `assets/css/main.css`: styles, including the light and dark themes and print styles
+- `assets/js/main.js`: theme toggle, mobile menu, active-section highlighting, Abs/Bib panels, BibTeX copy, figure viewer
+- `assets/img/profile.jpg`: profile photo; `favicon-32.png` and `apple-touch-icon.png` are generated from it
+- `assets/img/pubs/`: one figure per paper, `<name>.jpg` (1200px, shown in the viewer) and `<name>-thumb.jpg` (480px, shown in the list)
+- `404.html`, `robots.txt`, `sitemap.xml`
 
-To add a publication, copy one `<li class="pub">` block in `index.html`. Badge colors: `conf`, `journal`, `ws`.
+## Adding a publication
+
+Copy one `<li class="pub">` block in `index.html` and edit:
+
+- the thumbnail: `data-full`, `data-caption`, and the `<img>` inside `.thumb`
+- the badge class: `conf` (conference) or `ws` (workshop)
+- the `Abs` and `Bib` panels, and the link buttons

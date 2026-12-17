@@ -231,9 +231,9 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
 
 .profile {
   float: right;
-  width: 30%;
-  max-width: 270px;
-  margin: 0 0 1rem 2.25rem;
+  width: 212px;
+  max-width: 30%;
+  margin: 0.25rem 0 1rem 2rem;
   text-align: center;
 }
 
@@ -250,6 +250,11 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
 .bio p {
   margin: 0 0 1rem;
   line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 /* Profile links */
@@ -711,6 +716,7 @@ body.no-scroll {
   .profile {
     float: none;
     width: 62%;
+    max-width: 240px;
     margin: 0 auto 1.5rem;
   }
 

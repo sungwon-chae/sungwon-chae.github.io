@@ -570,11 +570,6 @@ section + section {
   font-size: 0.92rem;
 }
 
-.cv-detail {
-  color: var(--text-light);
-  font-size: 0.92rem;
-}
-
 .cv-item ul {
   margin: 0.45rem 0 0;
   padding-left: 1.15rem;

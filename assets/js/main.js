@@ -31,14 +31,31 @@
 
   // ---------- Active section in the navbar ----------
   var anchors = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+  function setActive(id) {
+    anchors.forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
+
+  // After a nav click, keep the clicked item highlighted until the scroll settles.
+  var lockUntil = 0;
+  anchors.forEach(function (a) {
+    a.addEventListener("click", function () {
+      lockUntil = Date.now() + 1200;
+      setActive(a.getAttribute("href").slice(1));
+    });
+  });
+
+  function atBottom() {
+    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  }
+
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
       function (entries) {
+        if (Date.now() < lockUntil || atBottom()) return;
         entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          anchors.forEach(function (a) {
-            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id);
-          });
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -55% 0px" }
@@ -47,6 +64,20 @@
       var section = document.querySelector(a.getAttribute("href"));
       if (section) observer.observe(section);
     });
+
+    // The last section is short and may never reach the observer band:
+    // highlight it once the page is scrolled to the bottom.
+    var lastHref = anchors.length ? anchors[anchors.length - 1].getAttribute("href") : null;
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        if (Date.now() < lockUntil) return;
+        if (lastHref && atBottom()) setActive(lastHref.slice(1));
+      });
+    }, { passive: true });
   }
 
   // ---------- Abstract / BibTeX panels ----------

@@ -589,6 +589,17 @@ section + section {
   font-size: 0.95rem;
 }
 
+/* ---------- Services ---------- */
+.service-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-list li {
+  padding: 0.3rem 0;
+}
+
 /* ---------- Footer ---------- */
 .footer {
   margin-top: 4rem;

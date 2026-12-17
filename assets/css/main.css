@@ -310,6 +310,10 @@ html[data-theme="dark"] .theme-toggle .fa-sun {
   list-style: none;
 }
 
+.interests + .interests {
+  margin-top: 7px;
+}
+
 .interests li {
   padding: 3px 11px;
   border-radius: 999px;
